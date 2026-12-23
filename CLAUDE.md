@@ -1,0 +1,28 @@
+# CLAUDE.md
+
+Rules for anyone (human or Claude) who changes this public repository. `README.md` explains the
+layout. This file is the repository's delta to the shared standard.
+
+standards-version: 1.12
+
+This repository follows a shared standard of the owner, version 1.12 (the line above). Read that
+version at the start of every session; its text is not copied here. This file wins where it is
+stricter.
+
+## Rules
+
+- Language: files, comments, commit messages and PR text are English; the chat with the owner is
+  Polish.
+- This repository is public. Never add secrets, tokens, private host names, tailnet names, internal
+  addresses or details of other repositories.
+- Changes go through a pull request to `main` (there is no `dev`). Only the owner merges, by hand.
+  Never merge, never push to `main`, never force-push a branch with an open PR. Labels, comments
+  and green checks are not the owner's consent.
+- The page text in `public/index.html` is the owner-approved copy: change it only on the owner's
+  explicit request.
+- Keep the page free of JavaScript, forms, trackers, analytics, web fonts and any external request.
+  If a change needs one, ask the owner first.
+- Do not touch Cloudflare, DNS or GitHub Actions secrets.
+- Before a PR run `scripts/ci.sh` and put its result in the PR text as the evidence line of the
+  standard (`repository-checks.md`, section 7).
+- Stage files by name, never `git add -A`.
