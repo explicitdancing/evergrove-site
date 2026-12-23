@@ -1,0 +1,51 @@
+/* System fonts only: the page makes no third-party requests. */
+:root {
+  color-scheme: light dark;
+  --bg: #fafaf7;
+  --fg: #1b1f1d;
+  --muted: #4a524e;
+  --accent: #2f6b4f;
+  --rule: #d8dbd4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121614;
+    --fg: #e8ebe6;
+    --muted: #aab2ac;
+    --accent: #7cc9a0;
+    --rule: #2b332f;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 8vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+h2 {
+  margin: 2.5rem 0 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+p { margin: 0 0 1rem; font-size: 1.0625rem; }
+.lead { font-size: 1.25rem; }
