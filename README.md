@@ -18,8 +18,11 @@ repository is public: no secrets, no private host names, no internal details.
 
 ## Headers (`public/_headers`) `[own]`
 
-These values are the author's choice, not copied from a source, and not yet checked against the
-Cloudflare Pages documentation for `_headers`:
+The file format is `[official]`: [Cloudflare Pages, Headers](https://developers.cloudflare.com/pages/configuration/headers/)
+(read 2026-12-23). A block is a URL pattern on its own line followed by indented `Name: value`
+lines; `/*` matches every path; the file is parsed by Pages and is not itself served; the rules
+apply to static asset responses; limits are 100 rules and 2,000 characters per line, spaces
+included. The header values below are the author's choice, `[own]`, not copied from a source:
 
 - `Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none';
   form-action 'none'; frame-ancestors 'none'` (everything is denied except the local stylesheet;
