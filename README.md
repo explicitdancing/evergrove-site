@@ -54,3 +54,20 @@ shared standard. Nothing here runs a browser, so rendering is not covered.
 Cloudflare Pages Git integration with the app limited to this one repository, production branch
 `main`, no build command, output directory `public`. No token, no Actions secret. Rollback: point
 Pages at an earlier commit or tag.
+
+## Run description
+
+What a host needs to run and check the site. Build command, output directory and production branch are in the Deploy section above.
+
+- **Version:** the commit of `main` that the host has deployed (its full SHA). No release tag exists yet.
+- **Data class and audience:** `Public`; anyone on the internet.
+- **Tools:** none to publish, the files are served as they are. The checks were last run with bash 5.2.21, git 2.43.0, Python 3.13.18 and gitleaks 8.30.1.
+- **Runtime inputs:** none. No configuration keys, secrets or outbound requests.
+- **Persistent state:** none, so there is nothing to back up beyond this repository.
+- **Smoke checks**, for both `https://evergrove.nexus` and `https://www.evergrove.nexus`:
+  - `/` answers 200 and contains `<title>Evergrove</title>`.
+  - `/style.css` and `/icon.svg` answer 200.
+  - An address that does not exist, such as `/no-such-page`, answers 404 and contains `Page not found`.
+  - The response of `/` carries the three headers of `public/_headers`.
+- **Rollback:** the previous commit of `main`, selected as in the Deploy section.
+- **Owner of the content, and who to ask when a check fails:** the owner of this repository (GitHub account `explicitdancing`).
