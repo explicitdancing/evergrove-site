@@ -8,8 +8,13 @@ Plain static files, no build step, no JavaScript, no trackers, no forms, no thir
 
 - `public/` is the whole published artifact (set it as the output directory of the host).
   - `index.html`: the page (`lang="en"`, light and dark by `prefers-color-scheme`).
-  - `style.css`: styles.
+  - `404.html`: the page for unknown addresses. Without it Cloudflare Pages answers them with
+    `index.html` (`[official]`:
+    [Serving Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/)).
+  - `style.css`: styles of both pages. `icon.svg`: the tab icon, the highlighted crown.
   - `_headers`: response headers for Cloudflare Pages.
+- `scripts/canopy.py`: draws the canopy (tree crowns that grow close and never touch). Its output is
+  pasted as inline SVG into both pages, so `style.css` can colour it for light and dark.
 - `scripts/ci.sh`: local checks of the committed `HEAD` (`scripts/ci.sh --help`).
 - `CLAUDE.md`: rules for agents and the shared-standard version.
 
