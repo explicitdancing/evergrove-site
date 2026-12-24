@@ -16,6 +16,16 @@ TEXTS = [
     "Evergrove is at an early, documentation-first stage. Its vision and visual direction are"
     " still being established.",
 ]
+STEPS = [
+    "Proposed",
+    "People or AI agents write the change in an isolated branch, small enough to read.",
+    "Checked",
+    "The checks run, and what could not be checked is written down.",
+    "Reviewed",
+    "When the risk calls for it, someone who did not write the change tries to break it.",
+    "Decided by a person",
+    "The owner merges by hand. A green check is not an approval.",
+]
 TEXTS_404 = ["Page not found", "There is nothing at this address.", "Go to the Evergrove page"]
 VOID = {"meta", "link", "br", "hr", "img", "input"}
 URL = re.compile(r"(https?:)?//|\burl\(\s*['\"]?\s*(https?:|//)", re.I)
@@ -85,9 +95,10 @@ def main(root):
     check("no-external-urls-css", "external url or @import" if URL.search(css) or "@import" in css
           else "")
     flat = " ".join(" ".join(p.text).split())
-    missing = [t[:40] for t in TEXTS if t not in flat]
+    missing = [t[:40] for t in TEXTS + STEPS if t not in flat]
     check("exact-text", f"missing: {missing}" if missing else "")
-    allowed = ["Evergrove", TEXTS[0], "What it is not", TEXTS[1], "Status", TEXTS[2]]
+    allowed = ["Evergrove", TEXTS[0], "What it is not", TEXTS[1],
+               "How a change gets in", *STEPS, "Status", TEXTS[2]]
     check("no-extra-text", "" if p.body_text == allowed else
           f"body text differs from the approved text: {[t[:30] for t in p.body_text]}")
     meta = [v for t, k, v in p.attrs if t == "meta" and k == "content" and v == TEXTS[0]]

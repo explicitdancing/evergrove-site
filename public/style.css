@@ -56,6 +56,36 @@ a { color: inherit; text-underline-offset: 0.2em; }
 a:focus-visible { outline: 3px solid var(--own); outline-offset: 4px; }
 main > p + p { margin-top: 1.5rem; }
 
+/* How a change gets in: one crown per step on a shared branch, the last one highlighted. */
+.path ol { list-style: none; margin: 1rem 0 0; padding: 0; }
+.path li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1rem;
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+.path li:last-child { padding-bottom: 0; }
+.path li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(2rem - 1px);
+  top: 3.5rem;
+  bottom: -0.25rem;
+  width: 2px;
+  background: var(--soft);
+  opacity: 0.45;
+}
+.leaf { width: 4rem; height: 4rem; }
+.leaf .b, .leaf .own-b { stroke-width: 5; }
+h3 { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+.path p { font-size: 1rem; }
+/* The dark crowns of the canopy would vanish on the dark sky at this size. */
+@media (prefers-color-scheme: dark) {
+  .leaf .c1, .leaf .c2, .leaf .c3 { fill: #3d7c68; }
+  .leaf .b { stroke: #173a3a; }
+}
+
 @media (min-width: 48rem) {
   .canopy { position: fixed; top: 0; right: 0; width: 58vw; overflow: visible; }
   .edge { display: none; }
