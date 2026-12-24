@@ -2,11 +2,13 @@
 """Draw the canopy of public/index.html and public/404.html as an inline SVG on stdout.
 
 Usage: canopy.py > canopy.svg, then paste the <svg> element into both pages.
+       canopy.py leaves prints the four single crowns of "How a change gets in" (index.html).
 A forest canopy seen from below: tree crowns grow close and never touch; one is highlighted.
 The seed is fixed, so the same Python gives the same drawing. Standard library only.
 """
 import math
 import random
+import sys
 
 SIZE = 1000       # viewBox is SIZE x SIZE
 SPACING = 138     # smallest distance between two trunks
@@ -109,6 +111,19 @@ def twigs(a, rad):
     return d
 
 
+def leaf(seed, kind):
+    """One round crown on its own, for a step of a list."""
+    random.seed(seed)
+    a = (0, 0)
+    rad = radii(a, [a])
+    points = [(r * math.cos(TURN * k / STEPS), r * math.sin(TURN * k / STEPS))
+              for k, r in enumerate(rad)]
+    line = "own-b" if kind == "own" else "b"
+    return ('<svg class="leaf" viewBox="-120 -120 240 240" aria-hidden="true" focusable="false">'
+            f'<path class="{kind}" d="{outline(points)}"/>'
+            f'<path class="{line}" d="{twigs(a, rad)}"/></svg>')
+
+
 def main():
     random.seed(11)
     pts = trunks()
@@ -136,4 +151,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["leaves"]:
+        for seed, kind in ((3, "c1"), (5, "c2"), (8, "c3"), (13, "own")):
+            print(leaf(seed, kind))
+    else:
+        main()
