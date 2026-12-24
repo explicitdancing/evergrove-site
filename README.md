@@ -34,9 +34,12 @@ included. The header values below are the author's choice, `[own]`, not copied f
   `base-uri` and `form-action` are extra denials).
 - `X-Content-Type-Options: nosniff`.
 - `Referrer-Policy: no-referrer`.
+- `Strict-Transport-Security: max-age=31536000` (browsers that visited once use only HTTPS for a
+  year; no `includeSubDomains`, so other names under the domain are not affected).
 
 `Breaks:` a future script, font, image from another origin or inline style is blocked until the
-policy is widened on purpose. The page uses no inline style for this reason.
+policy is widened on purpose. The page uses no inline style for this reason. HSTS cannot be
+undone by a revert alone: browsers keep it until they see `max-age=0` or the year ends.
 
 ## Checks
 

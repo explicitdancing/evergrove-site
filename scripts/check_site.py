@@ -123,7 +123,8 @@ def main(root):
     hdr = (pub / "_headers")
     h = hdr.read_text(encoding="utf-8") if hdr.is_file() else ""
     need = ["default-src 'none'", "style-src 'self'", "img-src 'self'", "frame-ancestors 'none'",
-            "X-Content-Type-Options: nosniff", "Referrer-Policy: no-referrer"]
+            "X-Content-Type-Options: nosniff", "Referrer-Policy: no-referrer",
+            "Strict-Transport-Security: max-age=31536000"]
     check("headers-file", "" if hdr.is_file() else "public/_headers missing")
     check("headers-content", ", ".join(n for n in need if n not in h) if hdr.is_file() else "")
     bad_files = sorted(f.name for f in pub.iterdir() if f.suffix in {".js", ".mjs", ".map"})
