@@ -1,51 +1,77 @@
-/* System fonts only: the page makes no third-party requests. */
+/* Looking up through a canopy: tree crowns grow close and never touch.
+   System fonts only: the page makes no third-party requests. */
 :root {
   color-scheme: light dark;
-  --bg: #fafaf7;
-  --fg: #1b1f1d;
-  --muted: #4a524e;
-  --accent: #2f6b4f;
-  --rule: #d8dbd4;
+  --sky: #d3e6ee;
+  --ink: #0e2b2a;
+  --soft: #34524f;
+  --crown-1: #1d5a49;
+  --crown-2: #2a6b50;
+  --crown-3: #174b45;
+  --branch: #0f3a35;
+  --own: #e2a52b;
+  --own-branch: #8a5a06;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121614;
-    --fg: #e8ebe6;
-    --muted: #aab2ac;
-    --accent: #7cc9a0;
-    --rule: #2b332f;
+    --sky: #1e3350;
+    --ink: #eaf1f6;
+    --soft: #b9cad8;
+    --crown-1: #0d2230;
+    --crown-2: #112a36;
+    --crown-3: #0a1b29;
+    --branch: #1f3f4b;
+    --own: #e8b84e;
+    --own-branch: #7d5408;
   }
 }
 * { box-sizing: border-box; }
-html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.6;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: Optima, Candara, "Noto Sans", "Source Sans 3", sans-serif;
+  line-height: 1.55;
 }
-main {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 3rem 1.25rem 4rem;
-}
+.canopy { display: block; width: 100%; aspect-ratio: 1; }
+.c1 { fill: var(--crown-1); }
+.c2 { fill: var(--crown-2); }
+.c3 { fill: var(--crown-3); }
+.own { fill: var(--own); }
+.b, .own-b { fill: none; stroke: var(--branch); stroke-width: 2; stroke-linecap: round; }
+.own-b { stroke: var(--own-branch); }
+main { padding: 0.75rem 1.375rem 3.5rem; }
 h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2.25rem, 8vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--accent);
+  margin: 0 0 0.75rem;
+  font-size: clamp(3rem, 14.5vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
-h2 {
-  margin: 2.5rem 0 0.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+h2 { margin: 2rem 0 0.25rem; font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+p { margin: 0; font-size: 1.0625rem; color: var(--soft); }
+.lead { font-size: 1.3125rem; line-height: 1.42; color: var(--ink); }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--own); outline-offset: 4px; }
+main > p + p { margin-top: 1.5rem; }
+
+@media (min-width: 48rem) {
+  .canopy { position: fixed; top: 0; right: 0; width: 58vw; overflow: visible; }
+  .edge { display: none; }
+  main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 38vw;
+    max-width: 41rem;
+    min-height: 100vh;
+    margin-left: clamp(1.5rem, 4vw, 6rem);
+    padding: 3rem 0;
+  }
+  h1 { font-size: clamp(3.5rem, 7.5vw, 8rem); margin-bottom: 1.5rem; }
+  .lead { font-size: 1.5rem; }
+  h2 { margin-top: 2.25rem; }
+  section { max-width: 34rem; }
 }
-p { margin: 0 0 1rem; font-size: 1.0625rem; }
-.lead { font-size: 1.25rem; }

@@ -16,6 +16,7 @@ TEXTS = [
     "Evergrove is at an early, documentation-first stage. Its vision and visual direction are"
     " still being established.",
 ]
+TEXTS_404 = ["Page not found", "There is nothing at this address.", "Go to the Evergrove page"]
 VOID = {"meta", "link", "br", "hr", "img", "input"}
 URL = re.compile(r"(https?:)?//|\burl\(\s*['\"]?\s*(https?:|//)", re.I)
 
@@ -46,6 +47,11 @@ class Page(HTMLParser):
         self.text.append(data)
         if "body" in self.stack and data.strip():
             self.body_text.append(" ".join(data.split()))
+
+
+def svg(html):
+    m = re.search(r"<svg\b.*?</svg>", html, re.S)
+    return m.group(0) if m else ""
 
 
 def main(root):
@@ -89,6 +95,30 @@ def main(root):
              (TEXTS[0], "width=device-width, initial-scale=1", "light dark")]
     check("meta-description", "" if meta and not other else "meta description differs")
     check("name-evergrove", "" if "<h1>Evergrove</h1>" in html else "h1 is not Evergrove")
+
+    # 404.html: without it Cloudflare Pages answers every unknown address with index.html.
+    nf = pub / "404.html"
+    nf_html = nf.read_text(encoding="utf-8") if nf.is_file() else ""
+    n = Page()
+    n.feed(nf_html)
+    check("404-wellformed", "missing file" if not nf_html else
+          "; ".join(n.errors + [f"unclosed <{t}>" for t in n.stack]))
+    check("404-exact-text", "" if n.body_text == TEXTS_404 else f"body text is {n.body_text}")
+    check("404-noindex", "" if '<meta name="robots" content="noindex">' in nf_html else "missing")
+    check("404-same-canopy", "" if svg(nf_html) and svg(nf_html) == svg(html) else
+          "the canopy differs from index.html")
+    for name, page in (("index.html", p), ("404.html", n)):
+        check(f"no-inline-style {name}", "blocked by the CSP" if "style" in page.tags or any(
+            k == "style" for _, k, _ in page.attrs) else "")
+        check(f"only-local-links {name}", ", ".join(sorted({
+            v for _, k, v in page.attrs if k in ("src", "href", "action", "xlink:href")
+            and v not in ("/", "/style.css", "/icon.svg")})))
+    check("404-no-script", "script tag or on* handler" if "script" in n.tags or any(
+        k.startswith("on") for _, k, _ in n.attrs) else "")
+    icon = (pub / "icon.svg").read_text(encoding="utf-8") if (pub / "icon.svg").is_file() else ""
+    check("icon", "" if re.fullmatch(
+        r'<svg xmlns="http://www\.w3\.org/2000/svg" viewBox="[-\d ]+">'
+        r'<path fill="#[0-9a-f]{6}" d="[-MQZ\d .]+"/></svg>\n', icon) else "missing or not one path")
 
     hdr = (pub / "_headers")
     h = hdr.read_text(encoding="utf-8") if hdr.is_file() else ""
