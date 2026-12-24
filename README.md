@@ -74,6 +74,6 @@ settings are changed only by the owner, in the Cloudflare panel.
   - `/style.css` and `/icon.svg` answer 200.
   - An address that does not exist, such as `/no-such-page`, answers 404 and contains
     `Page not found`.
-  - The response of `/` carries the three headers of the `/*` block in `public/_headers`.
+  - The response of `/` carries every header of the `/*` block in `public/_headers`.
 - **Rollback:** in the Pages project, Deployments, then "Rollback to this deployment" on the last
   one that passed the smoke checks; or revert the commit on `main`.
