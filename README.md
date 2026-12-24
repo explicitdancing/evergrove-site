@@ -63,11 +63,11 @@ What a host needs to run and check the site. Build command, output directory and
 - **Data class and audience:** `Public`; anyone on the internet.
 - **Tools:** none to publish, the files are served as they are. The checks were last run with bash 5.2.21, git 2.43.0, Python 3.13.18 and gitleaks 8.30.1.
 - **Runtime inputs:** none. No configuration keys, secrets or outbound requests.
-- **Persistent state:** none, so there is nothing to back up beyond this repository.
+- **Persistent state:** the application has none. The content is backed up by this repository; the host's project and domain settings are not in it.
 - **Smoke checks**, for both `https://evergrove.nexus` and `https://www.evergrove.nexus`:
   - `/` answers 200 and contains `<title>Evergrove</title>`.
   - `/style.css` and `/icon.svg` answer 200.
   - An address that does not exist, such as `/no-such-page`, answers 404 and contains `Page not found`.
-  - The response of `/` carries the three headers of `public/_headers`.
-- **Rollback:** the previous commit of `main`, selected as in the Deploy section.
+  - The response of `/` carries the three headers of `public/_headers`, with the values written there.
+- **Rollback:** the last earlier deployment that passed the smoke checks, selected in the host's panel.
 - **Owner of the content, and who to ask when a check fails:** the owner of this repository (GitHub account `explicitdancing`).
