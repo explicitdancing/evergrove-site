@@ -24,6 +24,7 @@ HEADING_ATX = re.compile(r"^ {0,3}#{1,6}[ \t]+(.*?)[ \t]*#*[ \t]*$")
 SETEXT = re.compile(r"^ {0,3}(=+|-+)[ \t]*$")
 INLINE_CODE = re.compile(r"(`+)(.+?)\1")
 INLINE_LINK = re.compile(r"!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]\(\s*(<[^>]*>|[^\s()]*(?:\([^\s()]*\)[^\s()]*)*)")
+LINK_END = re.compile(r"\]\(([^()\s]+)\)")
 REF_DEF = re.compile(r"^ {0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)")
 HTML_ATTR = re.compile(r"""\b(?:href|src)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 HTML_ID = re.compile(r"""\b(?:id|name)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
@@ -93,6 +94,8 @@ def targets(line: str) -> list[str]:
     if ref:
         found.append(ref.group(1))
     found.extend(HTML_ATTR.findall(line))
+    # A link whose text is wrapped over two lines has only its `](target)` part on this line.
+    found.extend(t for t in LINK_END.findall(line) if t not in found)
     return [t[1:-1] if t.startswith("<") and t.endswith(">") else t for t in found]
 
 
