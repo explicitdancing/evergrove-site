@@ -16,6 +16,8 @@ Plain static files, no build step, no JavaScript, no trackers, no forms, no thir
 - `scripts/canopy.py`: draws the canopy (tree crowns that grow close and never touch). Its output is
   pasted as inline SVG into both pages, so `style.css` can colour it for light and dark.
 - `scripts/ci.sh`: local checks of the committed `HEAD` (`scripts/ci.sh --help`).
+  `scripts/check_links.py` is its link and anchor check.
+- `.github/pull_request_template.md`: the pull request description of the shared standard.
 - `CLAUDE.md`: rules for agents and the shared-standard version.
 
 The text is the approved public copy and changes only on the owner's decision. Everything in this
@@ -51,10 +53,11 @@ undone by a revert alone: browsers keep it until they see `max-age=0` or the yea
 scripts/ci.sh
 ```
 
-Needs `git`, `bash`, `python3` and `gitleaks`. It checks the committed `HEAD`: the page is
-well-formed, has no `<script>`, no external URL and no form, contains the exact approved text, and
-`public/_headers` has the required headers. Result line for a PR: see the PR template of the
-shared standard. Nothing here runs a browser, so rendering is not covered.
+Needs `git`, `bash`, `python3`, `gitleaks`, `shellcheck` and `shfmt`. It checks the committed
+`HEAD`: the page is well-formed, has no `<script>`, no external URL and no form, contains the exact approved text, and
+`public/_headers` has the required headers. It also checks file size, trailing whitespace,
+Markdown links and anchors, secrets and the shell scripts. Result line for a PR:
+`.github/pull_request_template.md`. Nothing here runs a browser, so rendering is not covered.
 
 ## Deploy
 
