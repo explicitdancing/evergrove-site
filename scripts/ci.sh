@@ -56,16 +56,13 @@ report() { # report <name> <status>
 	fi
 }
 
-test -n "$version"
-report standards $?
+if [ -n "$version" ]; then report standards 0; else report standards 1; fi
 python3 -I scripts/check_site.py . | grep -v '^OK '
 report site "${PIPESTATUS[0]}"
 big=$(git ls-files -z | xargs -0 -r find -L . -maxdepth 0 -size +1048576c 2>/dev/null)
-test -z "$big"
-report size $?
+if [ -z "$big" ]; then report size 0; else report size 1; fi
 ws=$(git ls-files -z -- ':!*.md' | xargs -0 -r grep -nIE '[[:space:]]+$' 2>/dev/null)
-test -z "$ws"
-report whitespace $?
+if [ -z "$ws" ]; then report whitespace 0; else report whitespace 1; fi
 python3 -I scripts/check_links.py .
 report links $?
 rm -f .gitleaks.toml .gitleaksignore .shellcheckrc .editorconfig
