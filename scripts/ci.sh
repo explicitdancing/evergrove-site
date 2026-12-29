@@ -59,7 +59,7 @@ report() { # report <name> <status>
 if [ -n "$version" ]; then report standards 0; else report standards 1; fi
 python3 -I scripts/check_site.py . | grep -v '^OK '
 report site "${PIPESTATUS[0]}"
-big=$(git ls-files -z | xargs -0 -r find -L . -maxdepth 0 -size +1048576c 2>/dev/null)
+big=$(git ls-tree -r -l HEAD | awk '$4 != "-" && $4 + 0 > 1048576')
 if [ -z "$big" ]; then report size 0; else report size 1; fi
 ws=$(git ls-files -z -- ':!*.md' | xargs -0 -r grep -nIE '[[:space:]]+$' 2>/dev/null)
 if [ -z "$ws" ]; then report whitespace 0; else report whitespace 1; fi
