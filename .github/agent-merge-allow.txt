@@ -1,0 +1,6 @@
+# The only paths an agent may merge. A pull request with one changed file outside this list is the
+# owner's. One pattern per line; `*` also crosses `/`, `!pattern` takes files out again and wins.
+# Changing this list changes merge authority: the owner reviews and merges it by hand.
+# Rule: `merging.md` of the shared standard.
+
+README.md
