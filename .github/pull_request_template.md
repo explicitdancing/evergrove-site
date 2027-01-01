@@ -22,4 +22,4 @@ boot, network ACL). A change of access waits for the owner's review and merge.
 How to undo the change, in one or two lines (revert the PR, restore a backup, redeploy the
 previous version).
 
-## Follows shared standard 1.32
+## Follows the shared standard (`main`)

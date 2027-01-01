@@ -18,7 +18,7 @@ Plain static files, no build step, no JavaScript, no trackers, no forms, no thir
 - `scripts/ci.sh`: local checks of the committed `HEAD` (`scripts/ci.sh --help`).
   `scripts/check_links.py` is its link and anchor check.
 - `.github/pull_request_template.md`: the pull request description of the shared standard.
-- `CLAUDE.md`: rules for agents and the shared-standard version.
+- `CLAUDE.md`: rules for agents on top of the shared standard.
 
 The text is the approved public copy and changes only on the owner's decision. Everything in this
 repository is public: no secrets, no private host names, no internal details.

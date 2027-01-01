@@ -3,11 +3,10 @@
 Rules for anyone (human or Claude) who changes this public repository. `README.md` explains the
 layout. This file is the repository's delta to the shared standard.
 
-standards-version: 1.32
-
-This repository follows a shared standard of the owner, version 1.32 (the line above). At the
-start of every session read the pages its README names for that moment, and the other pages when
-their moment comes. Its text is not copied here. This file wins where it is stricter.
+This repository follows a shared standard of the owner, read from its `main` branch (no pinned
+version). At the start of every session read the pages its README names for that moment, and the
+other pages when their moment comes. Its text is not copied here. This file wins where it is
+stricter.
 
 ## Rules
 
