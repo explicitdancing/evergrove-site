@@ -11,10 +11,10 @@ their moment comes. Its text is not copied here. This file wins where it is stri
 
 ## Who merges
 
-The shared rule: [merging.md](https://github.com/explicitdancing/standards/blob/main/merging.md).
+The shared rule: `merging.md` of the shared standard.
 A session may merge a safe pull request into `main`; the owner merges everything else and
 every release. Safe class: `.github/agent-merge-allow.txt`. Tests: `scripts/ci.sh`.
-Owner's decision: card `cmsg_01Ws1z4c7fVNBfzQVM9sP7qTFVKqqZqCASXgS6KB1f2B9K` (2027-01-01).
+Owner's decision of 2027-01-01.
 
 - A merge to `main` deploys: after a merge, look at the published page.
 
