@@ -9,14 +9,23 @@ This repository follows a shared standard of the owner, version 1.32 (the line a
 start of every session read the pages its README names for that moment, and the other pages when
 their moment comes. Its text is not copied here. This file wins where it is stricter.
 
+## Who merges
+
+The shared rule: [merging.md](https://github.com/explicitdancing/standards/blob/main/merging.md).
+A session may merge a safe pull request into `main`; the owner merges everything else and
+every release. Safe class: `.github/agent-merge-allow.txt`. Tests: `scripts/ci.sh`.
+Owner's decision: card `cmsg_01Ws1z4c7fVNBfzQVM9sP7qTFVKqqZqCASXgS6KB1f2B9K` (2027-01-01).
+
+- A merge to `main` deploys: after a merge, look at the published page.
+
 ## Rules
 
 - Language: files, comments, commit messages and PR text are English; the chat with the owner is
   Polish.
 - This repository is public. Never add secrets, tokens, private host names, tailnet names, internal
   addresses or details of other repositories.
-- Changes go through a pull request to `main` (there is no `dev`). Only the owner merges, by hand.
-  Never merge, never push to `main`, never force-push a branch with an open PR. Labels, comments
+- Changes go through a pull request to `main` (there is no `dev`). Who may merge: "Who merges".
+  Never push to `main`, never force-push a branch with an open PR. Labels, comments
   and green checks are not the owner's consent.
 - Pull request labels follow the standard (`pr-labels.md`): a session sets them only with the
   script named there, never by hand. A label never authorizes a merge.
