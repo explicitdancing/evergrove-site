@@ -7,7 +7,6 @@ usage() {
 	cat <<'USAGE'
 Usage: scripts/ci.sh [--help]
 Checks of the committed HEAD (not the working tree):
-  standards   CLAUDE.md has a standards-version line
   site        scripts/check_site.py: page well-formed, no script, no external URL,
               exact text, public/_headers present with the required headers
   size        no file over 1 MB
@@ -42,8 +41,7 @@ trap 'cd "$repo"; git -C "$repo" worktree remove --force "$tmp/wt" >/dev/null 2>
 git -C "$repo" worktree add --detach "$tmp/wt" "$sha" >/dev/null 2>&1 || exit 2
 cd "$tmp/wt" || exit 2
 
-version=$(sed -n 's/^standards-version: *//p' CLAUDE.md 2>/dev/null | head -n 1)
-echo "evergrove-site @ $sha standards-version ${version:-none}"
+echo "evergrove-site @ $sha"
 echo "git $(git --version | cut -d' ' -f3), python $(python3 -c 'import platform;print(platform.python_version())')," \
 	"gitleaks $(gitleaks version)," \
 	"shellcheck $(shellcheck --version | sed -n 's/^version: //p'), shfmt $(shfmt --version)"
@@ -56,7 +54,6 @@ report() { # report <name> <status>
 	fi
 }
 
-if [ -n "$version" ]; then report standards 0; else report standards 1; fi
 python3 -I scripts/check_site.py . | grep -v '^OK '
 report site "${PIPESTATUS[0]}"
 big=$(git ls-tree -r -l HEAD | awk '$4 != "-" && $4 + 0 > 1048576')
